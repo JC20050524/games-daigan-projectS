@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户管理</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">后台管理</div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="orders.html">订单管理</a>
+            <a href="users.html">用户管理</a>
+            <a onclick="logout()">退出</a>
+        </nav>
+    </header>
+    <div class="admin-box">
+        <h2>用户管理</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>用户名</th>
+            </tr>
+            <tbody id="list"></tbody>
+        </table>
+    </div>
+    <script>
+        async function load() {
+            const res = await fetch('http://localhost:3000/api/admin/users', { credentials: 'include' });
+            const data = await res.json();
+            document.getElementById('list').innerHTML = data.map(i => `
+            <tr>
+                <td>${i.id}</td>
+                <td>${i.username}</td>
+            </tr>`).join('');
+        }
+        load();
+        async function logout() {
+            await fetch('http://localhost:3000/api/logout', { credentials: 'include' });
+            location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

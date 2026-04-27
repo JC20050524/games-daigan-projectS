@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员登录</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="box">
+        <h2>管理员登录</h2>
+        <input id="u" placeholder="账号">
+        <input id="p" type="password" placeholder="密码">
+        <button onclick="login()">登录</button>
+    </div>
+    <script>
+        async function login() {
+            const res = await fetch('http://localhost:3000/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: document.getElementById('u').value, password: document.getElementById('p').value }),
+                credentials: 'include'
+            });
+            const data = await res.json();
+            if (data.code === 1) location.href = 'index.html';
+            else alert('失败');
+        }
+    </script>
+</body>
+</html>

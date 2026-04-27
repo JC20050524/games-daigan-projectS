@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>支付</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="box">
+        <h2>模拟支付</h2>
+        <input id="id" placeholder="订单ID">
+        <button onclick="pay()">确认支付</button>
+    </div>
+    <script>
+        async function pay() {
+            const orderId = document.getElementById('id').value;
+            const res = await fetch('http://localhost:3000/api/pay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orderId }),
+                credentials: 'include'
+            });
+            const data = await res.json();
+            alert(data.msg);
+            location.href = 'user-orders.html';
+        }
+    </script>
+</body>
+</html>

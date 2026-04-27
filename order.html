@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>下单</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">游戏代肝平台</div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="order.html">下单</a>
+            <a href="user-orders.html">我的订单</a>
+            <a href="#" onclick="logout()">退出</a>
+        </nav>
+    </header>
+    <div class="box">
+        <h2>提交代肝订单</h2>
+        <select id="game">
+            <option>王者荣耀</option>
+            <option>原神</option>
+            <option>和平精英</option>
+            <option>DNF</option>
+            <option>永劫无间</option>
+        </select>
+        <textarea id="content" placeholder="需求说明"></textarea>
+        <input id="contact" placeholder="联系方式">
+        <button onclick="submitOrder()">提交订单</button>
+    </div>
+    <script>
+        async function submitOrder() {
+            const game = document.getElementById('game').value;
+            const content = document.getElementById('content').value;
+            const contact = document.getElementById('contact').value;
+            const res = await fetch('http://localhost:3000/api/order/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ game, content, contact }),
+                credentials: 'include'
+            });
+            const data = await res.json();
+            alert(data.msg);
+            if (data.code === 1) location.href = 'user-orders.html';
+        }
+
+        async function logout(){
+            await fetch('http://localhost:3000/api/logout',{credentials:'include'});
+            location.href='login.html';
+        }
+    </script>
+</body>
+</html>
